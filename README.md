@@ -228,7 +228,7 @@ This project turns raw job-posting data into practical career guidance. It shows
    ```sql
    CREATE DATABASE data_analyst_jobs;
    ```
-4. **Download the dataset** (see [Raw CSV] ) and save the four CSV files in one folder.
+4. **Download the dataset** [Click here to view the dataset](https://drive.google.com/drive/folders/1u_o1Dal_QQuPUP0aCqNsTjAlQfTvWhLc?usp=sharing).
 5. **Run the schema script** (Part 1) to create the tables and indexes.
 6. **Load the data** (Part 2). Replace `<path_to_csv_folder>` with your folder path. If you get a permission error, use `\copy` in `psql` instead of `COPY`:
    ```sql
