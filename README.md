@@ -239,6 +239,16 @@ This project turns raw job-posting data into practical career guidance. It shows
 
 ---
 
+### Repository structure
+```
+
+├── images/                         # Analysis screenshots
+├── README.md                       # Project documentation
+└── job_analysis.sql                # SQL Queries 
+```
+
+---
+
 ## 👋 About Me
 
 Hi, I'm **Iqbal Danish**, an aspiring **Data Analyst** passionate about turning raw data into clear, decision-ready insights.
