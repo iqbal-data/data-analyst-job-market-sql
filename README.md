@@ -200,11 +200,9 @@ LIMIT 25;
 ---
 
 ## Key Insights
-- `<Insight 1: the most demanded skill>`
-- `<Insight 2: the highest-paying skill and its trade-off in demand>`
-- `<Insight 3: the best skill balance of demand and salary>`
-- `<Insight 4: what top-paying remote roles have in common>`
-- **Core takeaway:** demand and salary do not always move together, so the best strategy is to master the high-demand foundation first and then add higher-paid specialist skills.
+- **the most demanded skill:** `SQL`
+- **Top Skill By Average Salary:** `pyspark`
+- **Optimal Skill To Learn:** `go`
 
 ---
 
@@ -217,19 +215,6 @@ LIMIT 25;
 
 ---
 
-## Recommendations to Improve
-- **For job seekers:** learn SQL, Excel and a BI tool first, then add Python and a cloud skill for higher pay.
-- **For the analysis:**
-  - Use **one consistent definition of "remote"** across all queries.
-  - Use the **median** salary alongside the average to reduce the effect of outliers.
-  - Add a **minimum sample size** to Q4 as well, not only Q5.
-  - Include **hourly salaries** (`salary_hour_avg`) or convert them to yearly.
-  - Break results down by **country and seniority**.
-  - Add a **trend over time** using `job_posted_date`.
-  - Visualise the results in Tableau, Power BI or Python.
-
----
-
 ## Conclusion
 This project turns raw job-posting data into practical career guidance. It shows that SQL is the core skill for Data Analysts, and that adding the right specialist skills can raise earning potential. It also shows my ability to design a database, load data and answer business questions with clean, well-documented SQL.
 
@@ -237,17 +222,13 @@ This project turns raw job-posting data into practical career guidance. It shows
 
 ## 🚀 How to Download and Use Project
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/<your-username>/<your-repo-name>.git
-   cd <your-repo-name>
-   ```
+1. **Download the repository**
 2. **Install PostgreSQL** (v12 or later) and a client such as pgAdmin, DBeaver or `psql`.
 3. **Create a database**
    ```sql
    CREATE DATABASE data_analyst_jobs;
    ```
-4. **Download the dataset** (see [Dataset File](#dataset-file)) and save the four CSV files in one folder.
+4. **Download the dataset** (see [Raw CSV] ) and save the four CSV files in one folder.
 5. **Run the schema script** (Part 1) to create the tables and indexes.
 6. **Load the data** (Part 2). Replace `<path_to_csv_folder>` with your folder path. If you get a permission error, use `\copy` in `psql` instead of `COPY`:
    ```sql
@@ -258,11 +239,20 @@ This project turns raw job-posting data into practical career guidance. It shows
 
 ---
 
-## 👤 About Me
-Hi, I'm **<Your Name>**, an aspiring Data Analyst who enjoys turning raw data into clear, useful insights. I work with SQL, Excel and `<Python / Power BI / Tableau>`, and I'm building a portfolio of real-world projects.
+## 👋 About Me
 
-- 📧 Email: `<your-email>`
-- 💼 LinkedIn: `<your-linkedin-url>`
-- 🐙 GitHub: `<your-github-url>`
+Hi, I'm **Iqbal Danish**, an aspiring **Data Analyst** passionate about turning raw data into clear, decision-ready insights.
 
-⭐ If you found this project useful, please give it a star!
+- 🎓 **Background:** Currently pursuing a Bachelor of Business Administration (BBA)
+- 🛠️ **Skills:** Excel, Statistics, Power BI, Python, SQL, and Interactive Dashboard Creation
+- 💼 **Interests:** Data Analytics, Business Intelligence, Data Storytelling, and Retail/E-commerce Operations
+- 🎯 **Currently:** Looking for a **Data Analyst** role.
+
+**Let's connect**
+
+- 💼 LinkedIn: _[your-linkedin-url]_
+- 🐙 GitHub: _[your-github-url]_
+- 📧 Email: _[your-email]_
+
+⭐ *If you found this project helpful, please consider giving the repository a star!*
+
