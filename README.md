@@ -9,8 +9,8 @@ It demonstrates the full SQL workflow: designing a relational schema, loading da
 
 ## Dataset File
 - The dataset is a set of four CSV files: `company_dim.csv`, `skills_dim.csv`, `job_postings_fact.csv`, `skills_job_dim.csv`.
-- 📥 **Download link:** `<add your dataset link here (Google Drive / Kaggle / GitHub)>`
-- Place the files in a local folder and update the path in the loading script (see [How to Download and Use](#-how-to-download-and-use-project)).
+- **Source:** **In This Repository**
+- **SQL script:** [`job_analysis.sql`]
 
 ---
 
@@ -46,7 +46,7 @@ The data uses a **star-schema** design: one fact table linked to dimension table
 
 ---
 
-## KPI Headline
+## Purpose Of KPIs
 | KPI | Meaning |
 |---|---|
 | **Average yearly salary** (`salary_year_avg`) | How well a role or skill is paid |
@@ -66,7 +66,7 @@ The analysis follows five steps, each building on the last:
 4. **Top skills by salary:** average the yearly salary for every skill and rank the results.
 5. **Optimal skills:** combine demand and salary, using `HAVING COUNT(...) > 10` so tiny samples do not skew the averages.
 
-The complete code is in the `.sql` file(s) in this repository.
+The complete code is in the `job_analysis.sql` file(s) in this repository.
 
 ---
 
@@ -74,26 +74,128 @@ The complete code is in the `.sql` file(s) in this repository.
 
 ### 1. Top-Paying Remote Data Analyst Jobs
 - **What it shows:** the 10 highest-paid fully remote roles, with company, schedule type and salary.
-- **How to read it:** look for patterns in job titles (e.g. senior or lead roles), company types and salary range.
-- **Insight:** `<add your finding, e.g. "Salaries range from $X to $Y, and most roles are senior-level">`
+```sql
+SELECT
+    j.job_id,
+    j.job_title,
+    c.name AS company_name,
+    j.job_location,
+    j.job_schedule_type,
+    j.salary_year_avg,
+    j.job_posted_date
+FROM job_postings_fact AS j
+LEFT JOIN company_dim AS c
+    ON j.company_id = c.company_id
+WHERE j.job_title_short = 'Data Analyst'
+    AND j.job_location = 'Anywhere'
+    AND j.salary_year_avg IS NOT NULL
+ORDER BY j.salary_year_avg DESC
+LIMIT 10;
+```
+- **Insight:** <p align="left">
+  <img src="https://github.com/iqbal-data/data-analyst-job-market-sql/blob/main/Images/Q1.png" width="620">
+</p>
 
 ### 2. Skills Required by the Top-Paying Jobs
 - **What it shows:** every skill listed in those 10 postings.
-- **Insight:** `<add your finding, e.g. "SQL and Python appear in nearly every top role, followed by Tableau/cloud tools">`
+```sq
+WITH top_paying_jobs AS (
+    SELECT
+        j.job_id,
+        j.job_title,
+        c.name AS company_name,
+        j.salary_year_avg
+    FROM job_postings_fact AS j
+    LEFT JOIN company_dim AS c
+        ON j.company_id = c.company_id
+    WHERE j.job_title_short = 'Data Analyst'
+        AND j.job_location = 'Anywhere'
+        AND j.salary_year_avg IS NOT NULL
+    ORDER BY j.salary_year_avg DESC
+    LIMIT 10
+)
+SELECT
+    tp.*,
+    sd.skills
+FROM top_paying_jobs AS tp
+INNER JOIN skills_job_dim AS sj
+    ON tp.job_id = sj.job_id
+INNER JOIN skills_dim AS sd
+    ON sj.skill_id = sd.skill_id
+ORDER BY tp.salary_year_avg DESC;
+```
+- **Insight:** <p align="left">
+  <img src="https://github.com/iqbal-data/data-analyst-job-market-sql/blob/main/Images/Q2.png" width="420">
+</p>
 
 ### 3. Most In-Demand Skills
 - **What it shows:** the 5 skills mentioned in the most remote Data Analyst postings.
-- **Insight:** `<add your finding, e.g. "SQL leads demand, followed by Excel, Python, Tableau and Power BI">`
+```sql
+SELECT
+    sd.skills,
+    COUNT(sj.job_id) AS demand_count
+FROM job_postings_fact AS j
+INNER JOIN skills_job_dim AS sj
+    ON j.job_id = sj.job_id
+INNER JOIN skills_dim AS sd
+    ON sj.skill_id = sd.skill_id
+WHERE j.job_title_short = 'Data Analyst'
+    AND j.job_work_from_home = TRUE
+GROUP BY sd.skills
+ORDER BY demand_count DESC
+LIMIT 5;
+```
+- **Insight:** <p align="left">
+  <img src="https://github.com/iqbal-data/data-analyst-job-market-sql/blob/main/Images/Q3.png" width="190">
+</p>
 
 ### 4. Top Skills by Average Salary
 - **What it shows:** the 25 skills linked to the highest average yearly salary.
-- **Insight:** `<add your finding, e.g. "Specialised tools (big data, cloud, ML libraries) command the highest pay but appear in fewer postings">`
+```sql
+SELECT
+    sd.skills,
+    ROUND(AVG(j.salary_year_avg), 2) AS avg_salary
+FROM job_postings_fact AS j
+INNER JOIN skills_job_dim AS sj
+    ON j.job_id = sj.job_id
+INNER JOIN skills_dim AS sd
+    ON sj.skill_id = sd.skill_id
+WHERE j.job_title_short = 'Data Analyst'
+    AND j.salary_year_avg IS NOT NULL
+    AND j.job_work_from_home = TRUE
+GROUP BY sd.skills
+ORDER BY avg_salary DESC
+LIMIT 25;
+```
+- **Insight:** <p align="left">
+  <img src="https://github.com/iqbal-data/data-analyst-job-market-sql/blob/main/Images/Q4.png" width="190">
+</p>
 
 ### 5. Optimal Skills to Learn
 - **What it shows:** skills with more than 10 postings, ranked by average salary and demand.
-- **Insight:** `<add your finding, e.g. "Cloud and programming skills balance strong pay with solid demand">`
-
-> 💡 Run each query, then replace the `<...>` placeholders with your actual numbers and findings.
+```sql
+SELECT
+    sd.skill_id,
+    sd.skills,
+    COUNT(sj.job_id)                 AS demand_count,
+    ROUND(AVG(j.salary_year_avg), 0) AS avg_salary
+FROM job_postings_fact AS j
+INNER JOIN skills_job_dim AS sj
+    ON j.job_id = sj.job_id
+INNER JOIN skills_dim AS sd
+    ON sj.skill_id = sd.skill_id
+WHERE j.job_title_short = 'Data Analyst'
+    AND j.salary_year_avg IS NOT NULL
+    AND j.job_work_from_home = TRUE
+GROUP BY sd.skill_id, sd.skills
+HAVING COUNT(sj.job_id) > 10
+ORDER BY avg_salary DESC,
+         demand_count DESC
+LIMIT 25;
+```
+- **Insight:** <p align="left">
+  <img src="https://github.com/iqbal-data/data-analyst-job-market-sql/blob/main/Images/Q5.png" width="240">
+</p>
 
 ---
 
